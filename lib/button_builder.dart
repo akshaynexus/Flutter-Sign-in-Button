@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 @immutable
 class SignInButtonBuilder extends StatelessWidget {
   /// This is a builder class for signin button
   ///
   /// Icon can be used to define the signin method
-  /// User can use Flutter built-in Icons or font-awesome flutter's Icon
-  final IconData? icon;
+  /// User can use Flutter built-in Icons ([IconData]) or font_awesome_flutter
+  /// icons ([FaIconData], which is no longer an [IconData] subtype since
+  /// font_awesome_flutter 11).
+  final Object? icon;
 
   /// Override the icon section with a image logo
   /// For example, Google requires a colorized logo,
@@ -136,8 +139,16 @@ class SignInButtonBuilder extends StatelessWidget {
     if (image != null) {
       return image;
     }
+    final iconData = icon;
+    if (iconData is FaIconData) {
+      return FaIcon(
+        iconData,
+        size: 20,
+        color: iconColor,
+      );
+    }
     return Icon(
-      icon,
+      iconData as IconData?,
       size: 20,
       color: iconColor,
     );
